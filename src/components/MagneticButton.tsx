@@ -46,8 +46,14 @@ export default function MagneticButton({
   )
 
   if (href) {
+    const external = href.startsWith('http')
     return (
-      <a href={href} onClick={onClick} className="inline-block">
+      <a
+        href={href}
+        onClick={onClick}
+        className="inline-block"
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
         {inner}
       </a>
     )

@@ -9,6 +9,7 @@ export const translations = {
       teaching: 'სწავლება',
       services: 'სერვისები',
       contact: 'დაკავშირება',
+      photo: 'ფოტო',
     },
     hero: {
       name: 'თემო თავდგირიძე',
@@ -16,6 +17,7 @@ export const translations = {
       subtitle: 'React Developer | Full-Stack Engineer | Web Development Instructor',
       ctaWork: 'ჩემი ნამუშევრები',
       ctaContact: 'დაკავშირება',
+      ctaPhoto: 'ფოტო პორტფოლიო',
       stat1: '4+ წელი გამოცდილება',
       stat2: '20+ პროექტი',
       stat3: '50+ სტუდენტი',
@@ -128,6 +130,7 @@ export const translations = {
       teaching: 'Teaching',
       services: 'Services',
       contact: 'Contact',
+      photo: 'Photography',
     },
     hero: {
       name: 'Temo Tavdgiridze',
@@ -135,6 +138,7 @@ export const translations = {
       subtitle: 'React Developer | Full-Stack Engineer | Web Development Instructor',
       ctaWork: 'View My Work',
       ctaContact: 'Contact Me',
+      ctaPhoto: 'Photography Portfolio',
       stat1: '4+ Years Experience',
       stat2: '20+ Projects Built',
       stat3: '50+ Students Taught',

@@ -2,6 +2,7 @@ import { useRef, useCallback } from 'react'
 import { Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon, InstagramIcon, FacebookIcon } from './icons'
 import { useLanguage } from '../hooks/useLanguage'
+import { PHOTOGRAPHER_PORTFOLIO_URL } from '../data/projects'
 import logoIcon from '../assets/logo-icon.webp'
 
 const navLinks = [
@@ -74,6 +75,14 @@ export default function Footer() {
                 {t.nav[link.key]}
               </a>
             ))}
+            <a
+              href={PHOTOGRAPHER_PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link text-xs"
+            >
+              {t.nav.photo}
+            </a>
           </div>
 
           <div className="flex gap-4">

@@ -9,7 +9,22 @@ export interface Project {
   githubUrl: string
 }
 
+export const PHOTOGRAPHER_PORTFOLIO_URL = 'https://eyes-on-batumi.vercel.app'
+
 export const projects: Project[] = [
+  {
+    id: 'eyes-on-batumi',
+    image: '/projects/eyes-on-batumi.webp',
+    title: { ka: 'eyes.on.batumi', en: 'eyes.on.batumi' },
+    description: {
+      ka: 'ფოტოგრაფის პორტფოლიო და კერძო ფოტო-მიწოდების საიტი — ქუჩის პორტრეტები ბათუმში, ჯავშანი, გალერეა და Telegram ბოტი',
+      en: 'Photographer portfolio and private photo-delivery site for street portraits in Batumi — bookings, gallery, and Telegram bot',
+    },
+    tech: ['Next.js', 'TypeScript', 'Turso', 'Telegram'],
+    color: '#e07a5f',
+    demoUrl: PHOTOGRAPHER_PORTFOLIO_URL,
+    githubUrl: 'https://github.com/tavdo/EYES_ON_BATUMI',
+  },
   {
     id: 'merge-stars',
     image: '/projects/merge-stars.webp',

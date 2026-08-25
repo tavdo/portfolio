@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
+import { Camera } from 'lucide-react'
 import { useLanguage } from '../hooks/useLanguage'
+import { PHOTOGRAPHER_PORTFOLIO_URL } from '../data/projects'
 import MagneticButton from './MagneticButton'
 import temoPhoto from '../assets/temo.webp'
 
@@ -45,6 +47,12 @@ export default function Hero() {
             </MagneticButton>
             <MagneticButton href="#contact">
               <span className="btn-glass">{t.hero.ctaContact}</span>
+            </MagneticButton>
+            <MagneticButton href={PHOTOGRAPHER_PORTFOLIO_URL}>
+              <span className="btn-glass inline-flex items-center gap-2">
+                <Camera size={18} />
+                {t.hero.ctaPhoto}
+              </span>
             </MagneticButton>
           </motion.div>
 

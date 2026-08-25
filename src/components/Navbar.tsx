@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Camera, Menu, X } from 'lucide-react'
 import { useLanguage } from '../hooks/useLanguage'
+import { PHOTOGRAPHER_PORTFOLIO_URL } from '../data/projects'
 import logoHeader from '../assets/logo-header.webp'
 
 const navLinks = [
@@ -55,6 +56,15 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
+          <a
+            href={PHOTOGRAPHER_PORTFOLIO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-glass-border text-sm font-display text-text-secondary hover:text-neon-cyan hover:border-neon-cyan/30 transition-all"
+          >
+            <Camera size={14} />
+            {t.nav.photo}
+          </a>
           <button
             onClick={toggle}
             className="px-3 py-1.5 rounded-lg border border-glass-border text-sm font-mono text-text-secondary hover:text-neon-cyan hover:border-neon-cyan/30 transition-all"
@@ -94,6 +104,19 @@ export default function Navbar() {
                 {t.nav[link.key]}
               </motion.a>
             ))}
+            <motion.a
+              href={PHOTOGRAPHER_PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: navLinks.length * 0.08 }}
+              className="inline-flex items-center gap-2 font-display text-2xl text-text-primary hover:text-neon-cyan transition-colors"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Camera size={22} />
+              {t.nav.photo}
+            </motion.a>
           </motion.div>
         )}
       </AnimatePresence>
