@@ -63,15 +63,17 @@ export default function Projects() {
                   <ExternalLink size={14} />
                   {t.projects.liveDemo}
                 </a>
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-sm font-mono text-text-secondary hover:text-neon-cyan transition-colors"
-                >
-                  <GithubIcon size={14} />
-                  {t.projects.github}
-                </a>
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-sm font-mono text-text-secondary hover:text-neon-cyan transition-colors"
+                  >
+                    <GithubIcon size={14} />
+                    {t.projects.github}
+                  </a>
+                )}
               </div>
             </div>
           </motion.div>

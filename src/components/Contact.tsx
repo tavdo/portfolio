@@ -56,7 +56,7 @@ export default function Contact() {
 
   const contactLinks = [
     { icon: Mail, label: 'temotavdgiridze1226@gmail.com', href: 'mailto:temotavdgiridze1226@gmail.com', custom: false },
-    { icon: LinkedinIcon, label: 'LinkedIn', href: 'https://www.linkedin.com/in/%E1%83%97%E1%83%94%E1%83%9B%E1%83%9D-%E1%83%97%E1%83%90%E1%83%95%E1%83%93%E1%83%92%E1%83%98%E1%83%A0%E1%83%98%E1%83%AB%E1%83%94-225bb038b/', custom: true },
+    { icon: LinkedinIcon, label: 'LinkedIn', href: 'https://www.linkedin.com/in/temo-tavdgiridze/', custom: true },
     { icon: GithubIcon, label: 'GitHub', href: 'https://github.com/tavdo', custom: true },
     { icon: InstagramIcon, label: 'Instagram', href: 'https://instagram.com/tavdgiridze_temo', custom: true },
     { icon: FacebookIcon, label: 'Facebook', href: 'https://www.facebook.com/temo.tavdgiridzeee', custom: true },
