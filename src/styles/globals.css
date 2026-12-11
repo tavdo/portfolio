@@ -1,20 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'lenis/dist/lenis.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-void: #050508;
-  --bg-surface: #0d0d1a;
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --neon-cyan: #00f5ff;
-  --neon-violet: #7c3aed;
-  --neon-glow: rgba(0, 245, 255, 0.15);
-  --text-primary: #f0f4ff;
-  --text-secondary: #8892b0;
-  --text-accent: #00f5ff;
+  --bg-void: #050505;
+  --bg-surface: #111111;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --neon-cyan: #e8e8e8;
+  --neon-violet: #a1a1aa;
+  --neon-glow: rgba(255, 255, 255, 0.08);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-accent: #f4f4f5;
 }
 
 * {
@@ -24,7 +24,17 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  scrollbar-width: none;
+}
+
+html.lang-ka,
+html.lang-ka body {
+  font-family: 'Noto Sans Georgian', Inter, sans-serif;
+}
+
+html.lang-ka .font-display {
+  font-family: 'Noto Sans Georgian', 'Archivo Black', sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -42,11 +52,76 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: Inter, 'Noto Sans Georgian', sans-serif;
   background-color: var(--bg-void);
   color: var(--text-primary);
   overflow-x: hidden;
+  -ms-overflow-style: none;
   -webkit-font-smoothing: antialiased;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.88);
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.chrome-type {
+  background-image: linear-gradient(
+    165deg,
+    #ffffff 0%,
+    #d8d8d8 28%,
+    #8f8f8f 48%,
+    #f3f3f3 62%,
+    #6a6a6a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
+}
+
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: currentColor;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-underline:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-ghost-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-ghost-pill:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
 }
 
 @layer components {
@@ -60,9 +135,8 @@ body {
   }
 
   .glass-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(0, 245, 255, 0.2);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 245, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
   }
 
   .neon-text {
@@ -71,7 +145,7 @@ body {
   }
 
   .btn-neon {
-    @apply px-6 py-3 rounded-lg font-display font-semibold text-void bg-neon-cyan transition-all duration-300;
+    @apply px-6 py-3 rounded-full font-display font-semibold text-void bg-white transition-all duration-300;
   }
 
   .btn-neon:hover {
@@ -92,7 +166,7 @@ body {
   }
 
   .section-title {
-    @apply font-display text-3xl md:text-4xl font-bold text-text-primary mb-4;
+    @apply font-display text-4xl md:text-6xl font-bold tracking-tight text-text-primary mb-4;
   }
 
   .section-subtitle {
@@ -152,18 +226,7 @@ body {
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-void);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 245, 255, 0.2);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 245, 255, 0.4);
+  width: 0;
+  height: 0;
+  display: none;
 }

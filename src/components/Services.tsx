@@ -1,34 +1,31 @@
-import { motion } from 'framer-motion'
 import { useLanguage } from '../hooks/useLanguage'
 import SectionWrapper from './SectionWrapper'
+import SectionHeading from './SectionHeading'
+import GlassCard from './GlassCard'
+import { SectionGlyph } from './icons'
 
 export default function Services() {
   const { t } = useLanguage()
 
   return (
     <SectionWrapper id="services">
-      <h2 className="section-title">{t.services.title}</h2>
-      <p className="section-subtitle">{t.services.subtitle}</p>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {t.services.items.map((service, i) => (
-          <motion.div
-            key={service.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1, duration: 0.5 }}
-            className="glass-card p-6 text-center"
-          >
-            <span className="text-4xl block mb-4">{service.icon}</span>
-            <h3 className="font-display text-lg font-semibold text-text-primary mb-2">
-              {service.title}
-            </h3>
-            <p className="text-text-secondary text-sm leading-relaxed mb-4">
-              {service.desc}
-            </p>
-            <p className="font-mono text-xs text-neon-cyan">{service.price}</p>
-          </motion.div>
+      <SectionHeading
+        overline={t.services.overline}
+        words={[{ text: t.services.title, variant: 'solid' }]}
+      />
+      <p data-reveal className="mb-10 max-w-2xl text-white/45">
+        {t.services.subtitle}
+      </p>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {t.services.items.map((service) => (
+          <GlassCard key={service.title} className="p-6">
+            <div data-reveal>
+              <SectionGlyph name={service.icon} />
+              <h3 className="font-display text-lg uppercase text-white">{service.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/50">{service.desc}</p>
+              <p className="mt-6 text-[11px] uppercase tracking-[0.16em] text-white/35">{service.price}</p>
+            </div>
+          </GlassCard>
         ))}
       </div>
     </SectionWrapper>

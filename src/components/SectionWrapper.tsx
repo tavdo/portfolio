@@ -1,27 +1,23 @@
 import { useRef, type ReactNode } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useGsapReveal } from '../hooks/useGsapReveal'
 
 interface SectionWrapperProps {
   id?: string
   children: ReactNode
   className?: string
-  delay?: number
 }
 
-export default function SectionWrapper({ id, children, className = '', delay = 0 }: SectionWrapperProps) {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px' })
+export default function SectionWrapper({ id, children, className = '' }: SectionWrapperProps) {
+  const ref = useRef<HTMLElement>(null)
+  useGsapReveal(ref)
 
   return (
-    <motion.section
+    <section
       id={id}
       ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-      transition={{ duration: 0.6, delay, ease: 'easeOut' }}
-      className={`relative z-10 py-20 md:py-28 px-4 md:px-8 max-w-7xl mx-auto ${className}`}
+      className={`relative z-10 mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32 ${className}`}
     >
       {children}
-    </motion.section>
+    </section>
   )
 }

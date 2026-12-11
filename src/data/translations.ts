@@ -3,13 +3,17 @@ export type Lang = 'ka' | 'en'
 export const translations = {
   ka: {
     nav: {
+      home: 'მთავარი',
       about: 'ჩემ შესახებ',
+      education: 'განათლება',
+      experience: 'გამოცდილება',
       projects: 'პროექტები',
       skills: 'ტექნოლოგიები',
       teaching: 'სწავლება',
       services: 'სერვისები',
       contact: 'დაკავშირება',
       photo: 'ფოტო',
+      photography: 'ფოტოგრაფია',
     },
     hero: {
       name: 'თემო თავდგირიძე',
@@ -24,7 +28,9 @@ export const translations = {
     },
     about: {
       title: 'ჩემ შესახებ',
-      text: 'ვარ Full-Stack დეველოპერი და ვებ პროგრამირების ინსტრუქტორი ბათუმიდან. React-ისა და NestJS-ის გამოყენებით ვქმნი თანამედროვე, სწრაფ და მასშტაბირებად ვებ აპლიკაციებს — იდეიდან პროდაქშენამდე. ამავდროულად, ჩემს გამოცდილებას ვუზიარებ მომავალ დეველოპერებს და ვასწავლი პროგრამირებას ქართულ ენაზე.',
+      overline: 'ჩემ შესახებ',
+      intro: 'შესავალი',
+      text: 'ვარ Full-Stack დეველოპერი და ვებ პროგრამირების ინსტრუქტორი ბათუმიდან. React-ისა და NestJS-ის გამოყენებით ვქმნი თანამედროვე, სწრაფ და მასშტაბირებად ვებ აპლიკაციებს — იდეიდან პროდაქშენამდე. ამავდროულად, ჩემს გამოცდილებას ვუზიარებ მომავალ დეველოპერებს Cyber Academy-სა და Skillwill-ში და ვასწავლი პროგრამირებას ქართულ ენაზე.',
       available: 'ხელმისაწვდომი ვარ',
       timeline: [
         { year: '2020', title: 'ვებ დეველოპმენტის დაწყება', desc: 'HTML, CSS, JavaScript-ის სწავლა' },
@@ -37,6 +43,8 @@ export const translations = {
     projects: {
       title: 'პროექტები',
       subtitle: 'შერჩეული ნამუშევრები, რომლებიც ჩემს უნარებს ასახავს',
+      selected: 'შერჩეული',
+      work: 'ნამუშევრები',
       liveDemo: 'Live Demo',
       github: 'GitHub',
     },
@@ -45,27 +53,46 @@ export const translations = {
       subtitle: 'ტექნოლოგიები და ინსტრუმენტები, რომლებსაც ყოველდღე ვიყენებ',
       coreTitle: 'ძირითადი უნარები',
       badgesTitle: 'ინსტრუმენტები',
+      overline: 'სტეკი',
+    },
+    education: {
+      overline: 'განათლება და სერტიფიკატები',
+      academic: 'აკადემიური',
+      background: 'განათლება',
+    },
+    experience: {
+      overline: 'პროფესიული გზა',
+      industry: 'ინდუსტრია',
+      experience: 'გამოცდილება',
+    },
+    photography: {
+      overline: 'ქუჩის ფოტოგრაფია',
+      eyesOn: 'EYES ON',
+      batumi: 'BATUMI',
+      instagram: 'Instagram',
+      explore: 'გადააადგილე და დაათვალიერე',
     },
     teaching: {
       title: 'სწავლება',
+      overline: 'სწავლება',
       subtitle: 'კურსები და მენტორობა ქართულ და ინგლისურ ენებზე',
       learnMore: 'გაიგე მეტი',
       contact: 'დაკავშირება',
       cards: [
         {
-          icon: '🎓',
+          icon: 'code',
           title: 'React სრული კურსი (13 კვირა)',
           desc: 'useState → useEffect → React Router → Redux Toolkit → Formik',
           meta: 'სტუდენტები: 50+',
         },
         {
-          icon: '🌐',
+          icon: 'globe',
           title: 'HTML & CSS საფუძვლები',
           desc: 'Semantic HTML, Flexbox, Grid, Responsive Design',
           meta: 'დონე: დამწყები',
         },
         {
-          icon: '👨‍💻',
+          icon: 'users',
           title: 'ინდივიდუალური მენტორობა',
           desc: '1-on-1 სესიები, კოდის რევიუ, კარიერული რჩევები',
           meta: 'ენები: ქართული & ინგლისური',
@@ -74,28 +101,29 @@ export const translations = {
     },
     services: {
       title: 'სერვისები',
+      overline: 'სერვისები',
       subtitle: 'რა შემიძლია თქვენთვის გავაკეთო',
       items: [
         {
-          icon: '⚡',
+          icon: 'zap',
           title: 'ვებ დეველოპმენტი',
           desc: 'Custom React & full-stack აპლიკაციები',
           price: 'დაწყება $500-დან',
         },
         {
-          icon: '🎓',
+          icon: 'graduation',
           title: 'ვებ კურსები',
           desc: 'სტრუქტურირებული ქართულენოვანი ტრენინგი',
           price: 'დაწყება $200-დან',
         },
         {
-          icon: '👨‍💻',
+          icon: 'users',
           title: 'მენტორობა',
           desc: '1-on-1 დეველოპერის კოუჩინგი',
           price: '$50/სესია',
         },
         {
-          icon: '🎨',
+          icon: 'palette',
           title: 'UI/UX კონსულტაცია',
           desc: 'დიზაინ სისტემები & კომპონენტების ბიბლიოთეკები',
           price: 'დაწყება $300-დან',
@@ -104,6 +132,11 @@ export const translations = {
     },
     contact: {
       title: 'დამიკავშირდი',
+      overline: 'ხელმისაწვდომი ვარ სამუშაოდ',
+      heading: 'დამიკავშირდი',
+      accent: 'შეეხე',
+      elsewhere: 'სხვაგან',
+      phone: 'ტელეფონი',
       subtitle: 'მზად ვარ ახალი პროექტებზე სამუშაოდ',
       name: 'სახელი',
       email: 'ელ-ფოსტა',
@@ -119,18 +152,22 @@ export const translations = {
     },
     footer: {
       tagline: 'ვქმნი. ვასწავლი. ვხელმძღვანელობ.',
-      copyright: '© 2026 Temo Tavdgiridze. Built with React.',
+      copyright: '© 2026 Temo Tavdgiridze. All rights reserved.',
     },
   },
   en: {
     nav: {
+      home: 'Home',
       about: 'About',
+      education: 'Education',
+      experience: 'Experience',
       projects: 'Projects',
       skills: 'Skills',
       teaching: 'Teaching',
       services: 'Services',
       contact: 'Contact',
       photo: 'Photography',
+      photography: 'Photography',
     },
     hero: {
       name: 'Temo Tavdgiridze',
@@ -145,7 +182,9 @@ export const translations = {
     },
     about: {
       title: 'About Me',
-      text: "I'm a full-stack developer and web programming instructor from Batumi, Georgia. Using React and NestJS, I build modern, fast, and scalable web applications — from idea to production. At the same time, I share my experience with future developers and teach programming in Georgian.",
+      overline: 'About Me',
+      intro: 'Intro',
+      text: "I'm a full-stack developer and web programming instructor from Batumi, Georgia. Using React and NestJS, I build modern, fast, and scalable web applications — from idea to production. I also mentor at Cyber Academy & Skillwill, sharing 5 years of practice with future developers in Georgian.",
       available: 'Currently Available',
       timeline: [
         { year: '2020', title: 'Started Web Development', desc: 'Learning HTML, CSS, JavaScript' },
@@ -158,6 +197,8 @@ export const translations = {
     projects: {
       title: 'Projects',
       subtitle: 'Selected work that showcases my skills and passion',
+      selected: 'Selected',
+      work: 'work',
       liveDemo: 'Live Demo',
       github: 'GitHub',
     },
@@ -166,27 +207,46 @@ export const translations = {
       subtitle: 'Technologies and tools I use every day',
       coreTitle: 'Core Skills',
       badgesTitle: 'Tools & Libraries',
+      overline: 'The Stack',
+    },
+    education: {
+      overline: 'Education & Credentials',
+      academic: 'Academic',
+      background: 'Background',
+    },
+    experience: {
+      overline: 'Professional Track',
+      industry: 'Industry',
+      experience: 'experience',
+    },
+    photography: {
+      overline: 'Street Photography',
+      eyesOn: 'Eyes On',
+      batumi: 'Batumi',
+      instagram: 'Instagram',
+      explore: 'Scroll to explore',
     },
     teaching: {
       title: 'Teaching',
+      overline: 'Teaching',
       subtitle: 'Courses and mentorship in Georgian and English',
       learnMore: 'Learn More',
       contact: 'Contact',
       cards: [
         {
-          icon: '🎓',
+          icon: 'code',
           title: 'Full React Course (13 weeks)',
           desc: 'useState → useEffect → React Router → Redux Toolkit → Formik',
           meta: 'Students: 50+',
         },
         {
-          icon: '🌐',
+          icon: 'globe',
           title: 'HTML & CSS Fundamentals',
           desc: 'Semantic HTML, Flexbox, Grid, Responsive Design',
           meta: 'Level: Beginner',
         },
         {
-          icon: '👨‍💻',
+          icon: 'users',
           title: 'Individual Mentorship',
           desc: '1-on-1 sessions, code review, career guidance',
           meta: 'Languages: Georgian & English',
@@ -195,28 +255,29 @@ export const translations = {
     },
     services: {
       title: 'Services',
+      overline: 'Services',
       subtitle: 'What I can do for you',
       items: [
         {
-          icon: '⚡',
+          icon: 'zap',
           title: 'Web Development',
           desc: 'Custom React & full-stack applications',
           price: 'Starting from $500',
         },
         {
-          icon: '🎓',
+          icon: 'graduation',
           title: 'Web Courses',
           desc: 'Structured Georgian-language training',
           price: 'Starting from $200',
         },
         {
-          icon: '👨‍💻',
+          icon: 'users',
           title: 'Mentorship',
           desc: '1-on-1 developer coaching',
           price: '$50/session',
         },
         {
-          icon: '🎨',
+          icon: 'palette',
           title: 'UI/UX Consulting',
           desc: 'Design systems & component libraries',
           price: 'Starting from $300',
@@ -225,6 +286,11 @@ export const translations = {
     },
     contact: {
       title: 'Get In Touch',
+      overline: 'Available for work',
+      heading: 'Get in',
+      accent: 'touch',
+      elsewhere: 'Elsewhere',
+      phone: 'Phone',
       subtitle: "I'm open to discussing new projects and opportunities",
       name: 'Name',
       email: 'Email',
@@ -240,7 +306,7 @@ export const translations = {
     },
     footer: {
       tagline: 'I Build. I Teach. I Lead.',
-      copyright: '© 2026 Temo Tavdgiridze. Built with React.',
+      copyright: '© 2026 Temo Tavdgiridze. All rights reserved.',
     },
   },
 } as const

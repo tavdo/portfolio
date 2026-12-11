@@ -1,6 +1,34 @@
+import {
+  Code2,
+  Globe,
+  GraduationCap,
+  Palette,
+  Users,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react'
+
 interface IconProps {
   size?: number
   className?: string
+}
+
+const sectionIcons: Record<string, LucideIcon> = {
+  code: Code2,
+  globe: Globe,
+  users: Users,
+  zap: Zap,
+  graduation: GraduationCap,
+  palette: Palette,
+}
+
+export function SectionGlyph({ name }: { name: string }) {
+  const Icon = sectionIcons[name] ?? Code2
+  return (
+    <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/75">
+      <Icon size={20} strokeWidth={1.5} aria-hidden />
+    </span>
+  )
 }
 
 export function GithubIcon({ size = 20, className = '' }: IconProps) {

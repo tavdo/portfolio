@@ -1,96 +1,51 @@
-import { motion } from 'framer-motion'
-import { Camera } from 'lucide-react'
 import { useLanguage } from '../hooks/useLanguage'
-import { PHOTOGRAPHER_PORTFOLIO_URL } from '../data/projects'
-import MagneticButton from './MagneticButton'
-import temoPhoto from '../assets/temo.webp'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import ParticlePortrait from './ParticlePortrait'
+import type { IntroBeat } from '../hooks/useIntroTimeline'
 
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
-  },
+interface HeroProps {
+  beat: IntroBeat
 }
 
-const item = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' as const } },
-}
-
-export default function Hero() {
+export default function Hero({ beat }: HeroProps) {
   const { t } = useLanguage()
+  const reduced = usePrefersReducedMotion()
+  const showHud = reduced || beat === 'zoom' || beat === 'portrait' || beat === 'done'
 
   return (
-    <section className="relative z-10 min-h-screen flex items-center px-4 md:px-8 pt-16">
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <motion.div variants={container} initial="hidden" animate="show">
-          <motion.p variants={item} className="font-mono text-neon-cyan text-sm mb-4 tracking-widest uppercase">
-            Portfolio 2026
-          </motion.p>
+    <section
+      id="home"
+      className="relative isolate flex min-h-screen flex-col overflow-hidden bg-transparent"
+    >
+      <div className="pointer-events-none absolute inset-0 z-[1]">
+        <ParticlePortrait play assembled={reduced} className="z-[1]" />
+      </div>
 
-          <motion.h1 variants={item} className="font-display text-5xl md:text-7xl font-bold neon-text mb-4 leading-tight">
-            {t.hero.name}
-          </motion.h1>
+      <div className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(0,0,0,0.62)_100%)]" />
 
-          <motion.p variants={item} className="font-display text-xl md:text-2xl text-text-primary mb-2 font-semibold">
-            {t.hero.slogan}
-          </motion.p>
+      <div
+        className={`relative z-10 mt-auto px-6 pb-16 pt-40 md:px-12 md:pb-20 md:pt-6 bg-gradient-to-t from-[#050505] from-20% via-[#050505]/70 to-transparent md:from-[#050505]/80 md:via-[#050505]/25 md:to-transparent transition-all duration-700 ${
+          showHud ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+        }`}
+      >
+        <div className="mx-auto w-full max-w-6xl">
+          <h1 className="chrome-type select-none text-center text-[14vw] font-black leading-[0.85] tracking-[-0.07em] md:text-[7.5rem] lg:text-[9.5rem]">
+            PORTFOLIO
+          </h1>
 
-          <motion.p variants={item} className="font-mono text-text-secondary text-sm md:text-base mb-8 typing-cursor">
-            {t.hero.subtitle}
-          </motion.p>
-
-          <motion.div variants={item} className="flex flex-wrap gap-4 mb-12">
-            <MagneticButton href="#projects">
-              <span className="btn-neon">{t.hero.ctaWork}</span>
-            </MagneticButton>
-            <MagneticButton href="#contact">
-              <span className="btn-glass">{t.hero.ctaContact}</span>
-            </MagneticButton>
-            <MagneticButton href={PHOTOGRAPHER_PORTFOLIO_URL}>
-              <span className="btn-glass inline-flex items-center gap-2">
-                <Camera size={18} />
-                {t.hero.ctaPhoto}
-              </span>
-            </MagneticButton>
-          </motion.div>
-
-          <motion.div variants={item} className="flex flex-wrap gap-6 md:gap-10">
-            {[t.hero.stat1, t.hero.stat2, t.hero.stat3].map((stat) => (
-              <div key={stat} className="text-center">
-                <p className="font-display text-sm text-text-secondary">{stat}</p>
-              </div>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="hidden lg:flex items-center justify-center"
-        >
-          <div className="relative w-80 h-80">
-            <div className="absolute inset-0 rounded-2xl border border-neon-cyan/20 rotate-6 animate-pulse" />
-            <div className="absolute inset-4 rounded-2xl border border-neon-violet/20 -rotate-3" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="glass-card w-72 h-72 overflow-hidden p-0">
-                <img
-                  src={temoPhoto}
-                  alt="Temo Tavdgiridze"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-            <div className="absolute -top-4 -right-4 w-16 h-16 rounded-full bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center">
-              <span className="text-neon-cyan font-mono text-xs">{'{}'}</span>
-            </div>
-            <div className="absolute -bottom-4 -left-4 w-12 h-12 rounded-full bg-neon-violet/10 border border-neon-violet/30 flex items-center justify-center">
-              <span className="text-neon-violet font-mono text-xs">{'</>'}</span>
-            </div>
+          <div className="mt-8 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+            <p className="text-xl md:text-2xl">
+              <span className="font-semibold text-white">Full-Stack</span>{' '}
+              <span className="font-light text-white/40">Developer</span>
+            </p>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/70 px-5 py-2 text-xs uppercase tracking-[0.2em] text-white transition-colors hover:border-white/40"
+            >
+              {t.hero.ctaContact} <span aria-hidden="true">▸</span>
+            </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
